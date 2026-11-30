@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adita | Galaxy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05030f; --panel:rgba(20,12,50,.55); --purple:#8b5cf6; --violet:#c084fc;
+  --blue:#38bdf8; --deep-blue:#3b82f6; --white:#f5f3ff; --muted:#b4a9d6;
+  --line:rgba(139,92,246,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--white);background:
+  radial-gradient(ellipse at 15% 10%,rgba(139,92,246,.25),transparent 45%),
+  radial-gradient(ellipse at 85% 60%,rgba(56,189,248,.18),transparent 45%),
+  var(--bg);overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(139,92,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.06) 1px,transparent 1px);
+  background-size:60px 60px}
+main,nav,footer{position:relative;z-index:2}
+h1,h2,h3,.logo{font-family:'Orbitron',sans-serif}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 8%;background:rgba(5,3,15,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{color:var(--white);text-decoration:none;font-size:13px;letter-spacing:1px;opacity:.8;transition:.3s}
+nav a:hover{color:var(--blue);opacity:1;text-shadow:0 0 10px var(--blue)}
+
+/* BTS PEEK: muncul dari pinggir layar */
+.peek{position:absolute;bottom:0;width:260px;height:min(78%,560px);z-index:1;pointer-events:none;opacity:0;
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+.peek.left{left:0;transform:translateX(-100%)}
+.peek.right{right:0;transform:translateX(100%)}
+.peek.show.left{opacity:1;transform:translateX(-22%)}
+.peek.show.right{opacity:1;transform:translateX(22%)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:drop-shadow(0 0 22px rgba(139,92,246,.85)) drop-shadow(0 0 40px rgba(56,189,248,.35));
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to right,#000 60%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask-image:linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to right,#000 60%,transparent)}
+.peek.right img{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to left,#000 60%,transparent);
+  mask-image:linear-gradient(to top,transparent 0,#000 22%),linear-gradient(to left,#000 60%,transparent)}
+.peek .name{position:absolute;top:18%;font-family:'Orbitron';font-size:11px;letter-spacing:4px;color:var(--blue);
+  writing-mode:vertical-rl;text-shadow:0 0 10px var(--blue)}
+.peek.left .name{right:14px}.peek.right .name{left:14px;transform:rotate(180deg)}
+section,.hero{position:relative;overflow:hidden}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:120px 11% 70px}
+.tag{font-family:'Orbitron';font-size:12px;letter-spacing:4px;color:var(--blue);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.1;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--purple),var(--blue),var(--white));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typing{font-family:'Orbitron';color:var(--violet);margin:16px 0;font-size:18px;min-height:28px}
+.typing::after{content:"|";animation:blink 1s infinite;color:var(--blue)}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);line-height:1.8;max-width:520px}
+.btn{display:inline-block;margin-top:28px;padding:13px 28px;border-radius:6px;text-decoration:none;color:var(--white);
+  font-weight:500;border:1px solid var(--purple);background:linear-gradient(90deg,rgba(139,92,246,.4),rgba(56,189,248,.3));
+  box-shadow:0 0 20px rgba(139,92,246,.4);transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(56,189,248,.7)}
+.orbit{position:relative;width:330px;height:330px;flex-shrink:0}
+.orbit::before,.orbit::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px dashed var(--line);animation:spin 25s linear infinite}
+.orbit::after{inset:-48px;border-color:rgba(56,189,248,.3);animation-duration:40s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--purple);
+  box-shadow:0 0 40px rgba(139,92,246,.6),0 0 90px rgba(56,189,248,.25);background:linear-gradient(135deg,#1b1040,#0b2a55)}
+
+/* SECTIONS */
+section{padding:100px 11%}
+.title{text-align:center;margin-bottom:50px}
+.title h2{font-size:clamp(26px,4vw,38px);background:linear-gradient(90deg,var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{color:var(--muted);margin-top:8px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px)}
+
+.about{display:flex;gap:50px;align-items:center;padding:40px}
+.about-img{width:300px;height:300px;object-fit:cover;border-radius:16px;border:1px solid var(--blue);box-shadow:0 0 30px rgba(56,189,248,.35);background:#120a30;flex-shrink:0}
+.about-text{line-height:1.9;color:var(--muted)}
+.about-text h3{color:var(--white);font-size:22px;margin-bottom:12px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.skill{padding:8px 16px;border-radius:6px;font-size:13px;border:1px solid var(--purple);background:rgba(139,92,246,.15);color:var(--white)}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:12px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 0 30px rgba(56,189,248,.3)}
+.card img{width:100%;height:210px;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,#1b1040,#0b2a55)}
+.card h3{font-size:15px;margin:14px 6px 4px}
+.card p{color:var(--muted);font-size:13px;margin:0 6px 8px}
+
+/* BTS */
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto 34px}
+.member{text-align:center;padding:14px}
+.member .ph{height:280px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(160deg,#1b1040,#0b2a55);
+  display:grid;place-items:center;font-family:'Orbitron';color:var(--violet)}
+.member img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.member h3{margin-top:14px;font-size:16px}
+.member span{font-size:12px;color:var(--blue);letter-spacing:2px}
+.bts-text{max-width:720px;margin:auto;text-align:center;color:var(--muted);line-height:1.9}
+
+/* MUSIC */
+.music{text-align:center}
+.music-info{max-width:600px;margin:0 auto;color:var(--muted);line-height:1.7}
+.spotify{max-width:720px;margin:32px auto 0;padding:14px}
+iframe{border-radius:12px;display:block}
+
+/* CONTACT */
+.contact{text-align:center}
+.social{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.social a{padding:10px 24px;border-radius:6px;text-decoration:none;color:var(--white);font-size:13px;border:1px solid var(--blue);transition:.3s}
+.social a:hover{background:rgba(56,189,248,.2);box-shadow:0 0 18px rgba(56,189,248,.6)}
+footer{text-align:center;padding:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(5,3,15,.8)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:1100px){.peek{width:170px;opacity:.5!important}}
+@media(max-width:800px){
+  nav{padding:14px 5%}nav ul{gap:12px}nav a{font-size:11px}
+  section{padding:80px 6%}
+  .hero{flex-direction:column-reverse;text-align:center;padding:110px 6% 60px}
+  .hero p{margin:auto}.orbit{width:240px;height:240px}
+  .about{flex-direction:column;padding:24px}.about-img{width:100%;height:260px}
+  .gallery,.members{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+
+<nav>
+  <div class="logo">ADITA//</div>
+  <ul>
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#portfolio">PORTFOLIO</a></li>
+    <li><a href="#bts">BTS</a></li>
+    <li><a href="#music">MUSIC</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="peek left reveal-peek"><img src="images/jungkook.jpg" alt="Jungkook" onerror="this.parentNode.remove()"><span class="name">JUNGKOOK</span></div>
+  <div>
+    <div class="tag">&lt; WELCOME TO MY UNIVERSE /&gt;</div>
+    <h1>Hello,<br>I'm <span>Adita.</span></h1>
+    <div class="typing" id="typing"></div>
+    <p>Selamat datang di portfolio pribadiku. Tempat untuk memperkenalkan diriku, menampilkan karya, dan membagikan hal-hal yang aku sukai.</p>
+    <a href="#portfolio" class="btn">Lihat Karyaku →</a>
+  </div>
+  <div class="orbit"><img class="profile" src="images/profil.jpg" alt="Foto Adita"></div>
+</section>
+
+<section id="about">
+  <div class="title reveal"><h2>ABOUT ME</h2><p>A little story about me</p></div>
+  <div class="about glass reveal">
+    <img class="about-img" src="images/about.jpg" alt="Foto Adita">
+    <div class="about-text">
+      <h3>Hi, I'm Adita 👋</h3>
+      <p>Aku adalah seorang mahasiswa yang tertarik dengan dunia teknologi, desain, dan kreativitas. Aku suka mencoba hal baru dan mengembangkan kemampuan melalui berbagai project.</p>
+      <br>
+      <p>Di luar kegiatan belajar, aku juga suka menggambar, mendengarkan musik, dan menikmati karya-karya BTS.</p>
+      <div class="skills">
+        <span class="skill">🎨 Drawing</span><span class="skill">💻 Programming</span>
+        <span class="skill">📷 Photography</span><span class="skill">🎧 Music</span><span class="skill">✨ Creative</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="peek right reveal-peek"><img src="images/taehyung.jpg" alt="Taehyung" onerror="this.parentNode.remove()"><span class="name">TAEHYUNG</span></div>
+  <div class="title reveal"><h2>MY PORTFOLIO</h2><p>Beberapa karya dan project yang pernah aku buat.</p></div>
+  <div class="gallery">
+    <div class="card glass reveal"><img src="images/karya1.jpg" alt="Karya 1"><h3>Digital Art</h3><p>Salah satu karya digital yang aku buat.</p></div>
+    <div class="card glass reveal"><img src="images/karya2.jpg" alt="Karya 2"><h3>Sketch</h3><p>Sketsa dan ilustrasi yang aku kerjakan.</p></div>
+    <div class="card glass reveal"><img src="images/karya3.jpg" alt="Karya 3"><h3>Photography</h3><p>Hasil foto yang menjadi bagian dari portfolio.</p></div>
+    <div class="card glass reveal"><img src="images/karya4.jpg" alt="Karya 4"><h3>Design</h3><p>Project desain yang pernah aku buat.</p></div>
+    <div class="card glass reveal"><img src="images/karya5.jpg" alt="Karya 5"><h3>Project</h3><p>Dokumentasi salah satu project.</p></div>
+    <div class="card glass reveal"><img src="images/karya6.jpg" alt="Karya 6"><h3>Creative Work</h3><p>Kumpulan karya kreatif lainnya.</p></div>
+  </div>
+</section>
+
+<section id="bts">
+  <div class="title reveal"><h2>MY PURPLE SPACE 💜</h2><p>A little section dedicated to BTS.</p></div>
+  <div class="members">
+    <div class="member glass reveal"><div class="ph">JUNGKOOK<img src="images/jungkook.jpg" alt="Jungkook" onerror="this.remove()"></div><h3>Jungkook</h3><span>GOLDEN MAKNAE</span></div>
+    <div class="member glass reveal"><div class="ph">TAEHYUNG<img src="images/taehyung.jpg" alt="Taehyung" onerror="this.remove()"></div><h3>Taehyung</h3><span>V</span></div>
+    <div class="member glass reveal"><div class="ph">JIMIN<img src="images/jimin.jpg" alt="Jimin" onerror="this.remove()"></div><h3>Jimin</h3><span>MOCHI</span></div>
+  </div>
+  <p class="bts-text reveal">Musik adalah salah satu hal yang bisa membuat suasana menjadi lebih baik. BTS menjadi salah satu grup yang aku sukai karena musik dan pesan positif yang mereka bawa. <!-- Ganti dengan ceritamu sendiri --></p>
+</section>
+
+<section id="music" class="music">
+  <div class="peek left reveal-peek"><img src="images/jimin.jpg" alt="Jimin" onerror="this.parentNode.remove()"><span class="name">JIMIN</span></div>
+  <div class="title reveal"><h2>MY MUSIC</h2><p>Lagu yang menemani perjalanan dan kreativitas.</p></div>
+  <p class="music-info reveal">Putar playlist favoritku langsung dari Spotify.</p>
+  <div class="spotify glass reveal">
+    <!-- Ganti link playlist: Spotify > Share > Embed playlist > salin src -->
+    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4FcAKI5Nhzq?utm_source=generator&theme=0"
+      width="100%" height="352" frameborder="0" allowfullscreen
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="title reveal"><h2>LET'S CONNECT</h2><p>Temukan aku di beberapa platform berikut.</p></div>
+  <div class="social reveal">
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">GitHub</a>
+    <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Adita. Made with 💜 and creativity.</footer>
+
+<script>
+// Bintang + garis koneksi ala jaringan teknologi
+const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,P=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(110,W/12|0)},()=>({
+  x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.4,
+  b:Math.random()<.3}))}
+function draw(){x.clearRect(0,0,W,H);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.b?'#38bdf8':'#e9d5ff';x.fill();}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+    const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);
+    if(d<120){x.strokeStyle='rgba(139,92,246,'+(1-d/120)*.35+')';x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke();}}
+  requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+
+// Efek mengetik
+const words=['Student','Creative','Dreamer','Tech Explorer'];let wi=0,ci=0,del=false;const t=document.getElementById('typing');
+(function type(){const w=words[wi];t.textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(type,1200)}
+  if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+  ci+=del?-1:1;setTimeout(type,del?50:100)})();
+
+// Muncul saat scroll
+const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('show')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Foto BTS: muncul dari samping saat section-nya terlihat
+const io2=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.querySelector('.peek')?.classList.add('show')}),{threshold:.2});
+document.querySelectorAll('section').forEach(sec=>{if(sec.querySelector('.peek'))io2.observe(sec)});
+</script>
+</body>
+</html>
